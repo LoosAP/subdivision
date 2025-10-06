@@ -18,7 +18,7 @@ const ControlPanel = ({ subdivisionLevel, setSubdivisionLevel, resetPoints }) =>
     <button onClick={resetPoints} style={{ padding: '10px' }}>
       Pontok törlése
     </button>
-    <p>Kattintson az ábrára pontok lerakásához. Záratlan alakzathoz legalább 3 pont szükséges.</p>
+    <p>Kattintson az ábrára pontok lerakásához.</p>
   </div>
 );
 
