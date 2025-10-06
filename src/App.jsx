@@ -46,22 +46,25 @@ function App() {
   const pointsToDisplay = subdivisionLevel === 0 ? controlPoints : curvePoints;
 
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px' }}>
+    <div className="app-container">
       <h1>2D Subdivision Curve (Chaikin's Algorithm)</h1>
       
-      <ControlPanel 
-        subdivisionLevel={subdivisionLevel}
-        setSubdivisionLevel={setSubdivisionLevel}
-        resetPoints={resetPoints}
-      />
+      <div className="main-content">
+        <ControlPanel 
+          subdivisionLevel={subdivisionLevel}
+          setSubdivisionLevel={setSubdivisionLevel}
+          resetPoints={resetPoints}
+        />
+        
+        <DrawingArea 
+          className="drawing-area"
+          controlPoints={controlPoints} 
+          curvePoints={pointsToDisplay}
+          handleCanvasClick={handleCanvasClick}
+        />
+      </div>
       
-      <DrawingArea 
-        controlPoints={controlPoints} 
-        curvePoints={pointsToDisplay}
-        handleCanvasClick={handleCanvasClick}
-      />
-      
-      <div style={{ marginTop: '20px', fontSize: '12px', color: '#666' }}>
+      <div className="stats">
         <p>Jelenlegi pontok száma: {pointsToDisplay.length} (Kezdőpontok: {controlPoints.length})</p>
       </div>
     </div>
